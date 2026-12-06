@@ -3,3 +3,7 @@
 
 # macOS
 .DS_Store
+
+# Not for publishing: lab credentials, copyrighted book
+k8s-lab/kubeconfig
+notes/Kubernetes Made Easy.pdf
