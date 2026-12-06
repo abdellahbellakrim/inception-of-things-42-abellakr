@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: playground
+  namespace: argocd          # Applications always live in Argo CD's namespace
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/abdellahbellakrim/inception-of-things-42-abellakr.git
+    targetRevision: HEAD     # the latest commit of the default branch
+    path: src/p3/confs/app   # only this folder is deployed
+  destination:
+    server: https://kubernetes.default.svc   # "this same cluster"
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true            # delete things you removed from Git
+      selfHeal: true         # undo changes made by hand in the cluster
